@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Many Stories to Tell</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Many Stories</div>
+        <button class="btn-add" id="openModalBtn">ADD A NEW STORY</button>
+    </nav>
+
+    <header>
+        <h1>YOUR LIFE,<br>YOUR MEMORIES</h1>
+        <p>Don't just live it. REMEMBER IT</p>
+    </header>
+
+    <div class="grid-container" id="memoryGrid"></div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-card">
+            <h2 id="modalTitle">Unlock Milestone</h2>
+            <form id="milestoneForm">
+                <input type="hidden" id="editId" value="">
+                <input type="text" id="mTitle" placeholder="What happened?" required>
+                <input type="date" id="mDate" required>
+                
+                <label style="font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; display: block;">SELECT A VIBE</label>
+                <div class="image-gallery">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=200" class="selectable-img active" data-src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600">
+                    <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=200" class="selectable-img" data-src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=600">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=200" class="selectable-img" data-src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=200" class="selectable-img" data-src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600">
+                </div>
+
+                <div class="upload-divider">OR UPLOAD YOUR OWN</div>
+                <input type="file" id="mUpload" accept="image/*" class="file-input">
+            
+                <select id="mCategory">
+                    <option value="tag-sips">Drinks</option>
+                    <option value="tag-travel">Travel</option>
+                    <option value="tag-life">Adulting</option>
+                </select>
+                <textarea id="mDesc" placeholder="Tell the story..." rows="3"></textarea>
+                
+                <div class="modal-btns">
+                    <button type="button" id="closeBtn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-add" style="flex:1">Save Story</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

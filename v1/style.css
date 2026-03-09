@@ -1,0 +1,112 @@
+:root {
+    --bg-color: #FFFDF5;
+    --ink-color: #121212;
+    --accent-pink: #FF6B6B;
+    --accent-blue: #4ECDC4;
+    --accent-yellow: #FFE66D;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--ink-color);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; }
+
+/* --- NAVBAR --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 3px solid var(--ink-color);
+    background: #fff;
+}
+
+.logo { font-size: 1.5rem; font-weight: 900; }
+
+.btn-add {
+    background-color: var(--accent-pink);
+    border: 3px solid var(--ink-color);
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- HERO --- */
+header { text-align: center; padding: 60px 20px; }
+header h1 { font-size: 4rem; line-height: 0.9; margin-bottom: 10px; }
+
+/* --- GRID & CARDS --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border: 3px solid var(--ink-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card-tag {
+    padding: 8px 15px;
+    font-weight: bold;
+    border-bottom: 3px solid var(--ink-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag-sips { background-color: var(--accent-yellow); }
+.tag-travel { background-color: var(--accent-blue); }
+.tag-life { background-color: var(--accent-pink); }
+
+.card-img { height: 200px; border-bottom: 3px solid var(--ink-color); }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.card-content { padding: 20px; }
+.card-actions { display: flex; gap: 8px; }
+
+.action-btn {
+    background: rgba(0,0,0,0.1);
+    border: 2px solid var(--ink-color);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* --- MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-card {
+    background: var(--bg-color);
+    padding: 30px;
+    border: 4px solid var(--ink-color);
+    width: 90%;
+    max-width: 400px;
+}
+
+.image-gallery { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; }
+.selectable-img { width: 60px; height: 60px; object-fit: cover; border: 3px solid transparent; cursor: pointer; }
+.selectable-img.active { border-color: var(--ink-color); }
+
+form input, form select, form textarea {
+    padding: 10px;
+    border: 3px solid var(--ink-color);
+    margin-bottom: 10px;
+}
